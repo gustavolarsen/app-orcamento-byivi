@@ -1,9 +1,11 @@
 # syntax=docker/dockerfile:1
 #
-# Usamos node:24-slim (Debian/glibc) em vez de node:24-alpine (musl): o bundler
-# do Vite (Rolldown) distribui binários nativos por plataforma como optional
-# dependency, e a cobertura para musl/Alpine é instável (bug conhecido do npm
-# com optional deps — https://github.com/npm/cli/issues/4828).
+# O bundler do Vite (Rolldown) distribui um binário nativo por plataforma como
+# optional dependency. Como o package-lock.json do repo foi gerado no Windows,
+# ele não registra corretamente o binário das demais plataformas (bug conhecido
+# do npm: https://github.com/npm/cli/issues/4828) — por isso usamos `npm install`
+# (que recalcula a resolução de optional deps para a plataforma atual do build)
+# em vez de `npm ci` (que segue o lockfile ao pé da letra) nesta etapa.
 
 # ---------- deps: instala tudo (client + server) uma única vez ----------
 FROM node:24-slim AS deps
@@ -11,7 +13,7 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 COPY client/package.json client/package.json
 COPY server/package.json server/package.json
-RUN npm ci
+RUN npm install
 
 # ---------- build do client (Vite -> arquivos estáticos) ----------
 FROM deps AS client-build
