@@ -1,29 +1,30 @@
-# Configuração do Fly.io para o app "Vanilla by Ivi — Solicitação de orçamento".
-# Troque `app` por um nome único antes do primeiro deploy (ou deixe o `fly launch` sugerir um).
+# fly.toml app configuration file generated for app-orcamento-byivi on 2026-08-20T12:38:16Z
+#
+# See https://fly.io/docs/reference/configuration/ for information about how to use this file.
+#
 
-app = "ivi-orcamento"
-primary_region = "gru" # São Paulo
+app = 'app-orcamento-byivi'
+primary_region = 'gru'
 
 [build]
 
 [env]
-  NODE_ENV = "production"
-  # Caminhos dentro do volume persistente montado em /data (veja [[mounts]] abaixo).
-  DATA_DIR = "/data/db"
-  UPLOADS_DIR = "/data/uploads"
+  DATA_DIR = '/data/db'
+  NODE_ENV = 'production'
+  UPLOADS_DIR = '/data/uploads'
 
 [[mounts]]
-  source = "ivi_orcamento_data"
-  destination = "/data"
+  source = 'ivi_orcamento_data'
+  destination = '/data'
 
 [http_service]
   internal_port = 3333
   force_https = true
-  auto_stop_machines = "stop"
+  auto_stop_machines = 'stop'
   auto_start_machines = true
   min_machines_running = 1
-  processes = ["app"]
+  processes = ['app']
 
 [[vm]]
-  size = "shared-cpu-1x"
-  memory = "512mb"
+  size = 'shared-cpu-1x'
+  memory = '512mb'
