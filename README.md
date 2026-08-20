@@ -50,3 +50,8 @@ npm run dev
   banco guarda apenas a referência (nome do arquivo) na tabela `orcamento_imagens`.
 - O banco (`server/data/app.db`) e os uploads são gerados em runtime e ficam fora do controle de
   versão (`.gitignore`).
+
+## Deploy
+
+Ver [`DEPLOY.md`](./DEPLOY.md) — publicação em produção no Fly.io (Dockerfile + volume
+persistente já prontos na raiz do projeto).

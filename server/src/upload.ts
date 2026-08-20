@@ -5,7 +5,8 @@ import crypto from "node:crypto";
 import multer from "multer";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-export const uploadsDir = path.resolve(__dirname, "../uploads");
+// Em produção (Fly.io) UPLOADS_DIR aponta para o volume persistente montado.
+export const uploadsDir = process.env.UPLOADS_DIR ?? path.resolve(__dirname, "../uploads");
 if (!fs.existsSync(uploadsDir)) fs.mkdirSync(uploadsDir, { recursive: true });
 
 const ALLOWED_MIME = new Set(["image/jpeg", "image/png", "image/webp"]);

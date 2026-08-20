@@ -1,0 +1,10 @@
+**/node_modules
+**/dist
+server/data
+server/uploads
+.git
+.gitignore
+*.md
+.claude
+_serve.ps1
+prototype.html
