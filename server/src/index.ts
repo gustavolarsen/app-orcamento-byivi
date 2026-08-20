@@ -2,11 +2,9 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import express from "express";
 import cors from "cors";
-import { migrate } from "./db/schema.js";
+import "./db/client.js"; // garante que a conexão/migração do banco já rodou
 import { orcamentosRouter } from "./routes/orcamentos.js";
 import { uploadsDir } from "./upload.js";
-
-migrate();
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();

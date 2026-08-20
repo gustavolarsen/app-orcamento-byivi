@@ -1,7 +1,4 @@
-import { db, withTransaction } from "./client.js";
-import { migrate } from "./schema.js";
-
-migrate();
+import { db, withTransaction } from "./client.js"; // a migração roda ao importar client.js
 
 const seeds = [
   {
